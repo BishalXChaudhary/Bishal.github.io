@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bishal Chaudhary | IT & Data Science Undergraduate — Interactive CV</title>
+  <meta name="description" content="Interactive developer CV and portfolio for Bishal Chaudhary — IT & Data Science Undergraduate, PC Hardware & Systems Enthusiast, and Technical Advisor." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            gh: {
+              bg: '#0d1117',
+              card: '#161b22',
+              border: '#30363d',
+              text: '#e6edf3',
+              muted: '#8b949e',
+              cyan: '#38bdf8',
+              emerald: '#34d399',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Theme Variables & Background Dot Grid */
+    :root {
+      --dot-color: rgba(100, 116, 139, 0.18);
+      --glow-cyan: rgba(56, 189, 248, 0.12);
+      --glow-emerald: rgba(52, 211, 153, 0.10);
+    }
+
+    html.dark {
+      --dot-color: rgba(139, 148, 158, 0.14);
+      --glow-cyan: rgba(56, 189, 248, 0.11);
+      --glow-emerald: rgba(52, 211, 153, 0.08);
+    }
+
+    .bg-dot-grid {
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .ambient-glow {
+      background:
+        radial-gradient(circle at 15% 15%, var(--glow-cyan), transparent 40%),
+        radial-gradient(circle at 85% 25%, var(--glow-emerald), transparent 38%);
+    }
+
+    /* Typing Cursor Animation */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1s step-end infinite;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar for Terminal */
+    .terminal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .terminal-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .terminal-scroll::-webkit-scrollbar-thumb {
+      background: #30363d;
+      border-radius: 9999px;
+    }
+
+    /* Active Nav Link Indicator */
+    .nav-link.active {
+      color: #38bdf8;
+    }
+    html:not(.dark) .nav-link.active {
+      color: #0284c7;
+    }
+
+    /* Clean Print / Save as PDF Stylesheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11pt;
+      }
+      .no-print,
+      header,
+      #terminal-section,
+      #toast,
+      #back-to-top {
+        display: none !important;
+      }
+      .print-card {
+        background: #ffffff !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      a {
+        color: #111827 !important;
+        text-decoration: none !important;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-gh-bg dark:text-gh-text font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 transition-colors duration-300 relative overflow-x-hidden">
+
+  <!-- Background Dot Grid & Ambient Glow -->
+  <div class="fixed inset-0 bg-dot-grid pointer-events-none z-0"></div>
+  <div class="fixed inset-0 ambient-glow pointer-events-none z-0"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-gh-bg/85 border-b border-slate-200 dark:border-gh-border transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / GitHub Handle -->
+        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-emerald-400 flex items-center justify-center text-slate-950 font-mono font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
+            BC
+          </div>
+          <div class="flex flex-col">
+            <span class="font-mono font-semibold text-sm tracking-tight text-slate-900 dark:text-gh-text">bishal.chaudhary</span>
+            <span class="text-[11px] font-mono text-slate-500 dark:text-gh-muted">github.io / cv</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-gh-muted" aria-label="Primary Navigation">
+          <a href="#about" class="nav-link hover:text-sky-600 dark:hover:text-gh-cyan transition-colors">About</a>
+          <a href="#terminal" class="nav-link hover:text-sky-600 dark:hover:text-gh-cyan transition-colors">Terminal</a>
+          <a href="#skills" class="nav-link hover:text-sky-600 dark:hover:text-gh-cyan transition-colors">Skills</a>
+          <a href="#case-study" class="nav-link hover:text-sky-600 dark:hover:text-gh-cyan transition-colors">Case Study</a>
+          <a href="#education" class="nav-link hover:text-sky-600 dark:hover:text-gh-cyan transition-colors">Education</a>
+          <a href="#strengths" class="nav-link hover:text-sky-600 dark:hover:text-gh-cyan transition-colors">Strengths</a>
+        </nav>
+
+        <!-- Right Controls: Print & Theme Toggle -->
+        <div class="flex items-center gap-2">
+          <button
+            onclick="window.print()"
+            title="Print or Save as PDF"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-card hover:border-sky-500 dark:hover:border-gh-cyan text-slate-700 dark:text-gh-text transition-all"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+            </svg>
+            <span>PDF</span>
+          </button>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle Dark or Light Mode"
+            class="p-2 rounded-lg border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-card hover:border-sky-500 dark:hover:border-gh-cyan text-slate-700 dark:text-gh-text transition-all"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sun-icon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moon-icon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open Navigation Menu"
+            class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-card text-slate-700 dark:text-gh-text"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200 dark:border-gh-border">
+        <div class="flex flex-col gap-2 text-sm font-medium">
+          <a href="#about" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-gh-card">About</a>
+          <a href="#terminal" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-gh-card">Interactive Terminal</a>
+          <a href="#skills" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-gh-card">Technical & Hardware Skills</a>
+          <a href="#case-study" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-gh-card">Featured Case Study</a>
+          <a href="#education" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-gh-card">Education</a>
+          <a href="#strengths" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-gh-card">Core Strengths</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20">
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="about" class="scroll-mt-24 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Column: Intro & CTA -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-gh-emerald">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span>Open to Opportunities &bull; Kathmandu, Nepal</span>
+          </div>
+
+          <!-- Name & Typing Subtitle -->
+          <div class="space-y-3">
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Bishal Chaudhary
+            </h1>
+            <div class="flex items-center gap-2 text-lg sm:text-xl font-mono font-medium text-sky-600 dark:text-gh-cyan min-h-[2rem]">
+              <span class="text-slate-400 dark:text-gh-muted">&gt;</span>
+              <span id="typing-role">IT &amp; Data Science Undergraduate</span>
+              <span class="w-2 h-5 bg-sky-500 dark:bg-gh-cyan cursor-blink inline-block"></span>
+            </div>
+          </div>
+
+          <!-- Concise Adapted Bio -->
+          <p class="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-gh-muted max-w-2xl">
+            Information Technology undergraduate specializing in <strong class="text-slate-900 dark:text-gh-text font-semibold">Data Science</strong> at The British College, blending analytical problem-solving and computing fundamentals with deep practical knowledge of <strong class="text-slate-900 dark:text-gh-text font-semibold">laptop architectures, processor generations, and PC hardware</strong>.
+          </p>
+
+          <!-- Quick Meta Info -->
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600 dark:text-gh-muted">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-sky-500 dark:text-gh-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Babarmahal, Kathmandu
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-emerald-500 dark:text-gh-emerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Available from 12:00 PM onwards
+            </span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
+            <a
+              href="#case-study"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-sky-600 hover:bg-sky-500 dark:bg-gh-cyan dark:hover:bg-sky-300 text-white dark:text-slate-950 shadow-sm transition-all"
+            >
+              <span>View Case Study</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyEmail()"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-gh-border bg-white dark:bg-gh-card hover:border-sky-500 dark:hover:border-gh-cyan text-slate-800 dark:text-gh-text transition-all"
+            >
+              <svg class="w-4 h-4 text-sky-500 dark:text-gh-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Copy Email</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="window.print()"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-gh-border bg-white dark:bg-gh-card hover:border-emerald-500 dark:hover:border-gh-emerald text-slate-800 dark:text-gh-text transition-all"
+            >
+              <svg class="w-4 h-4 text-emerald-500 dark:text-gh-emerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Print / Save PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: GitHub-Style Profile Card -->
+        <div class="lg:col-span-5">
+          <div class="print-card rounded-2xl border border-slate-200 dark:border-gh-border bg-white/90 dark:bg-gh-card/90 p-6 shadow-sm space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-gh-border pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-sky-500/20 to-emerald-500/20 border border-sky-500/30 flex items-center justify-center font-mono font-bold text-lg text-sky-600 dark:text-gh-cyan">
+                  BC
+                </div>
+                <div>
+                  <h2 class="font-semibold text-slate-900 dark:text-white">Developer Profile</h2>
+                  <p class="text-xs font-mono text-slate-500 dark:text-gh-muted">BSc IT (Data Science)</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-gh-bg border border-slate-200 dark:border-gh-border text-slate-600 dark:text-gh-muted">
+                README.md
+              </span>
+            </div>
+
+            <!-- Contact & Quick Links List -->
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-500 dark:text-gh-muted font-mono text-xs">EMAIL</span>
+                <button onclick="copyEmail()" class="font-mono text-xs sm:text-sm text-sky-600 dark:text-gh-cyan hover:underline truncate">
+                  bishallxhaudhary25@gmail.com
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-500 dark:text-gh-muted font-mono text-xs">PHONE</span>
+                <a href="tel:+9779822323793" class="font-mono text-xs sm:text-sm text-slate-800 dark:text-gh-text hover:text-sky-500 dark:hover:text-gh-cyan transition-colors">
+                  +977 9822323793
+                </a>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-500 dark:text-gh-muted font-mono text-xs">GITHUB</span>
+                <a
+                  href="https://github.com/bishalchaudhary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Editable placeholder link — update with your exact GitHub username"
+                  class="inline-flex items-center gap-1 font-mono text-xs sm:text-sm text-slate-800 dark:text-gh-text hover:text-sky-500 dark:hover:text-gh-cyan transition-colors"
+                >
+                  <span>github.com/bishalchaudhary</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">edit</span>
+                </a>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-500 dark:text-gh-muted font-mono text-xs">FACEBOOK</span>
+                <a
+                  href="https://www.facebook.com/bishal.chaudhary.25/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-xs sm:text-sm text-slate-800 dark:text-gh-text hover:text-sky-500 dark:hover:text-gh-cyan transition-colors"
+                >
+                  /bishal.chaudhary.25
+                </a>
+              </div>
+            </div>
+
+            <!-- Mini Focus Badges -->
+            <div class="pt-3 border-t border-slate-200 dark:border-gh-border flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-500/10 text-sky-700 dark:text-gh-cyan border border-sky-500/20">Data Science</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-gh-emerald border border-emerald-500/20">PC Hardware</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">Hardware Advisory</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. INTERACTIVE MINI-TERMINAL ==================== -->
+    <section id="terminal" class="scroll-mt-24 reveal no-print">
+      <div class="rounded-2xl border border-slate-200 dark:border-gh-border bg-slate-900 dark:bg-[#090d13] text-slate-100 shadow-lg overflow-hidden">
+        <!-- Terminal Title Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-slate-800/90 dark:bg-gh-card border-b border-slate-700 dark:border-gh-border">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <span class="ml-2 font-mono text-xs text-slate-400">bishal@github: ~ (interactive-cv)</span>
+          </div>
+
+          <!-- Quick Command Chips -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-mono text-slate-400 mr-1 hidden sm:inline">Quick run:</span>
+            <button onclick="runTerminalCommand('whoami')" class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-700/70 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-600/60 transition-colors">whoami</button>
+            <button onclick="runTerminalCommand('skills')" class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-700/70 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-600/60 transition-colors">skills</button>
+            <button onclick="runTerminalCommand('education')" class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-700/70 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-600/60 transition-colors">education</button>
+            <button onclick="runTerminalCommand('contact')" class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-700/70 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-600/60 transition-colors">contact</button>
+            <button onclick="runTerminalCommand('clear')" class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-700/70 hover:bg-rose-500/20 hover:text-rose-300 border border-slate-600/60 transition-colors">clear</button>
+          </div>
+        </div>
+
+        <!-- Terminal Output Body -->
+        <div id="terminal-output" class="p-4 sm:p-5 font-mono text-xs sm:text-sm space-y-3 max-h-72 overflow-y-auto terminal-scroll">
+          <div class="text-slate-400">
+            Welcome to Bishal Chaudhary's interactive terminal. Type <span class="text-sky-400">help</span> or click a command chip above.
+          </div>
+        </div>
+
+        <!-- Terminal Input Form -->
+        <form id="terminal-form" class="flex items-center gap-2 px-4 sm:px-5 py-3 bg-slate-950/60 border-t border-slate-800 dark:border-gh-border">
+          <span class="font-mono text-xs sm:text-sm text-emerald-400 shrink-0">bishal@github:~$</span>
+          <input
+            id="terminal-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Type a command (whoami, skills, education, contact, clear)..."
+            class="w-full bg-transparent font-mono text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none"
+          />
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FILTERABLE TECHNICAL & HARDWARE KNOWLEDGE ==================== -->
+    <section id="skills" class="scroll-mt-24 reveal space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-gh-cyan mb-1">01 // Core Competencies</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Technical &amp; Hardware Knowledge</h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="skill-filters" class="flex flex-wrap gap-2 no-print" role="tablist" aria-label="Filter Technical Skills">
+          <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-medium bg-sky-600 dark:bg-gh-cyan text-white dark:text-slate-950 transition-all">All</button>
+          <button data-filter="laptops" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-card text-slate-700 dark:text-gh-muted hover:border-sky-500 dark:hover:border-gh-cyan transition-all">Laptops &amp; PC Systems</button>
+          <button data-filter="processors" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-card text-slate-700 dark:text-gh-muted hover:border-sky-500 dark:hover:border-gh-cyan transition-all">Processors &amp; Components</button>
+          <button data-filter="compatibility" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-card text-slate-700 dark:text-gh-muted hover:border-sky-500 dark:hover:border-gh-cyan transition-all">Hardware Compatibility</button>
+          <button data-filter="datascience" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-slate-200 dark:border-gh-border bg-white dark:bg-gh-card text-slate-700 dark:text-gh-muted hover:border-sky-500 dark:hover:border-gh-cyan transition-all">Data Science &amp; IT</button>
+        </div>
+      </div>
+
+      <!-- Skills Grid -->
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Card 1: Laptops & PC Systems -->
+        <article data-category="laptops" class="skill-card print-card group rounded-2xl border border-slate-200 dark:border-gh-border bg-white/90 dark:bg-gh-card/90 p-6 hover:border-sky-500/60 dark:hover:border-gh-cyan/60 transition-all duration-300">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-600 dark:text-gh-cyan shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="space-y-3">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Laptops &amp; PC Systems</h3>
+              <p class="text-sm leading-relaxed text-slate-600 dark:text-gh-muted">
+                Strong familiarity with laptop configurations, form factors, thermal design considerations, battery/display specifications, and comparing consumer, business, and performance models.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-gh-bg text-slate-700 dark:text-gh-muted border border-slate-200 dark:border-gh-border">Form Factors</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-gh-bg text-slate-700 dark:text-gh-muted border border-slate-200 dark:border-gh-border">Thermal Design</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-gh-bg text-slate-700 dark:text-gh-muted border border-slate-200 dark:border-gh-border">Display &amp; Battery</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Processors & Components -->
+        <article data-category="processors" class="skill-card print-card group rounded-2xl border border-slate-200 dark:border-gh-border bg-white/90 dark:bg-gh-card/90 p-6 hover:border-emerald-500/60 dark:hover:border-gh-emerald/60 transition-all duration-300">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-gh-emerald shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+              </svg>
+            </div>
+            <div class="space-y-3">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Processors &amp; Components</h3>
+              <p class="text-sm leading-relaxed text-slate-600 dark:text-gh-muted">
+                Solid understanding of CPU architectures, generations, core/thread counts, clock speeds, integrated vs. dedicated GPUs, RAM types/speeds, and NVMe/SATA storage.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-gh-bg text-slate-700 dark:text-gh-muted border border-slate-200 dark:border-gh-border">CPU Architectures</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-gh-bg text-slate-700 dark:text-gh-muted border border-slate-200 dark:border-gh-border">iGPU vs dGPU</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-gh-bg text-slate-700 dark:text-gh-muted border border-slate-200 dark:border-gh-border">NVMe / RAM</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Hardware Compatibility -->
+        <article data-category="compatibility" class="skill-card print-card group rounded-2xl border border-slate-200 dark:border-gh-border bg-white/90 dark:bg-gh-card/90 p-6 hover:border-sky-500/60 dark:hover:border-gh-cyan/60 transition-all duration-300">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+              </svg>
+            </div>
+            <div class="space-y-3">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Hardware Compatibility</h3>
+              <p class="text-sm leading-relaxed text-slate-600 dark:text-gh-muted">
+                Knowledge of component matching, upgrade pathways (RAM &amp; storage expansion), bottleneck identification, and general system diagnostics.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-gh-bg text-slate-700 dark:text-gh-muted border border-slate-200 dark:border-gh-border">Upgrade Pathways</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-gh-bg text-slate-700 dark:text-gh-muted border border-slate-200 dark:border-gh-border">Bottlenecks</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-gh-bg text-slate-700 dark:text-gh-muted border border-slate-200 dark:border-gh-border">Diagnostics</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Data Science & IT -->
+        <article data-category="datascience" class="skill-card print-card group rounded-2xl border border-slate-200 dark:border-gh-border bg-white/90 dark:bg-gh-card/90 p-6 hover:border-emerald-500/60 dark:hover:border-gh-emerald/60 transition-all duration-300">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+              </svg>
+            </div>
+            <div class="space-y-3">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Data Science &amp; IT</h3>
+              <p class="text-sm leading-relaxed text-slate-600 dark:text-gh-muted">
+                Data organization, spreadsheet/data handling, foundational programming concepts, and operating system navigation and configuration.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-gh-bg text-slate-700 dark:text-gh-muted border border-slate-200 dark:border-gh-border">Data Analysis</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-gh-bg text-slate-700 dark:text-gh-muted border border-slate-200 dark:border-gh-border">Programming</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-gh-bg text-slate-700 dark:text-gh-muted border border-slate-200 dark:border-gh-border">OS Config</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FEATURED CASE STUDY & SPEC INSPECTOR ==================== -->
+    <section id="case-study" class="scroll-mt-24 reveal space-y-6">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-gh-emerald mb-1">02 // Featured Project</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Laptop Specification Comparison &amp; Buying Advisory</h2>
+      </div>
+
+      <div class="print-card rounded-2xl border border-slate-200 dark:border-gh-border bg-white/95 dark:bg-gh-card/95 overflow-hidden shadow-sm">
+        <!-- Top Banner: Client Brief & Recommended System -->
+        <div class="p-6 sm:p-8 border-b border-slate-200 dark:border-gh-border bg-gradient-to-r from-sky-500/5 via-transparent to-emerald-500/5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Client Brief -->
+            <div class="lg:col-span-7 space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-gh-cyan">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+                <span>Client Brief &amp; Advisory Strategy</span>
+              </div>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-gh-muted leading-relaxed">
+                Advised an IT computing student seeking a lightweight, future-proof laptop with strong battery life, an accurate display, and casual gaming capability. Guided the client from an initial <strong class="text-slate-900 dark:text-white">~80K NPR</strong> budget to an optimal <strong class="text-slate-900 dark:text-white">~100K NPR</strong> target to guarantee <strong class="text-slate-900 dark:text-white">5+ years</strong> of academic and coding longevity.
+              </p>
+            </div>
+
+            <!-- Recommended System Card -->
+            <div class="lg:col-span-5 rounded-xl border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-slate-500 dark:text-gh-muted">RECOMMENDED SYSTEM</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-700 dark:text-gh-emerald border border-emerald-500/30">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  Purchased &amp; Satisfied
+                </span>
+              </div>
+              <div class="text-xl font-bold text-slate-900 dark:text-white">Acer Swift Go 14</div>
+              <div class="grid grid-cols-2 gap-2 text-xs font-mono text-slate-600 dark:text-gh-muted">
+                <div class="px-2 py-1 rounded bg-white dark:bg-gh-card border border-slate-200 dark:border-gh-border">Target: ~100K NPR</div>
+                <div class="px-2 py-1 rounded bg-white dark:bg-gh-card border border-slate-200 dark:border-gh-border">Lifespan: 5+ Years</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Spec Inspector -->
+        <div class="p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-mono uppercase tracking-wider text-slate-500 dark:text-gh-muted">
+              Interactive Spec Inspector — Click a component to view technical rationale
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left: Clickable Hardware Component Tabs -->
+            <div class="lg:col-span-5 flex flex-col gap-2.5" role="tablist" aria-label="Hardware Specification Inspector">
+              <button
+                type="button"
+                data-spec="cpu"
+                class="spec-tab active text-left p-3.5 rounded-xl border border-sky-500 dark:border-gh-cyan bg-sky-500/10 transition-all flex items-center justify-between"
+              >
+                <div>
+                  <div class="text-xs font-mono text-sky-600 dark:text-gh-cyan">PROCESSOR</div>
+                  <div class="font-semibold text-sm text-slate-900 dark:text-white">Intel Core Ultra 5 125H</div>
+                </div>
+                <svg class="w-4 h-4 text-sky-500 dark:text-gh-cyan shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                data-spec="gpu"
+                class="spec-tab text-left p-3.5 rounded-xl border border-slate-200 dark:border-gh-border bg-slate-50/70 dark:bg-gh-bg/60 hover:border-sky-500/50 transition-all flex items-center justify-between"
+              >
+                <div>
+                  <div class="text-xs font-mono text-slate-500 dark:text-gh-muted">GRAPHICS</div>
+                  <div class="font-semibold text-sm text-slate-900 dark:text-white">Intel Arc Graphics</div>
+                </div>
+                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                data-spec="display"
+                class="spec-tab text-left p-3.5 rounded-xl border border-slate-200 dark:border-gh-border bg-slate-50/70 dark:bg-gh-bg/60 hover:border-sky-500/50 transition-all flex items-center justify-between"
+              >
+                <div>
+                  <div class="text-xs font-mono text-slate-500 dark:text-gh-muted">DISPLAY</div>
+                  <div class="font-semibold text-sm text-slate-900 dark:text-white">100% sRGB OLED Panel</div>
+                </div>
+                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                data-spec="memory"
+                class="spec-tab text-left p-3.5 rounded-xl border border-slate-200 dark:border-gh-border bg-slate-50/70 dark:bg-gh-bg/60 hover:border-sky-500/50 transition-all flex items-center justify-between"
+              >
+                <div>
+                  <div class="text-xs font-mono text-slate-500 dark:text-gh-muted">MEMORY &amp; STORAGE</div>
+                  <div class="font-semibold text-sm text-slate-900 dark:text-white">16GB RAM + 512GB PCIe NVMe SSD</div>
+                </div>
+                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                data-spec="battery"
+                class="spec-tab text-left p-3.5 rounded-xl border border-slate-200 dark:border-gh-border bg-slate-50/70 dark:bg-gh-bg/60 hover:border-sky-500/50 transition-all flex items-center justify-between"
+              >
+                <div>
+                  <div class="text-xs font-mono text-slate-500 dark:text-gh-muted">BATTERY &amp; LONGEVITY</div>
+                  <div class="font-semibold text-sm text-slate-900 dark:text-white">65Wh Battery (~6 hrs usage)</div>
+                </div>
+                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Right: Dynamic Technical Rationale Display -->
+            <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg p-6 flex flex-col justify-between space-y-6">
+              <div id="spec-detail-content" class="space-y-4">
+                <!-- Populated dynamically by JavaScript -->
+              </div>
+
+              <div class="pt-4 border-t border-slate-200 dark:border-gh-border flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500 dark:text-gh-muted">
+                <span>ADVISORY OUTCOME: HIGH CLIENT SATISFACTION</span>
+                <span class="text-emerald-600 dark:text-gh-emerald">STATUS: VERIFIED PURCHASE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE EDUCATION TIMELINE ==================== -->
+    <section id="education" class="scroll-mt-24 reveal space-y-6">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-gh-cyan mb-1">03 // Academic Background</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Education Timeline</h2>
+      </div>
+
+      <div class="relative pl-6 sm:pl-8 border-l-2 border-slate-200 dark:border-gh-border space-y-6">
+        <!-- Item 1: The British College -->
+        <div class="relative group">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-4 h-4 rounded-full bg-sky-500 dark:bg-gh-cyan ring-4 ring-slate-50 dark:ring-gh-bg"></span>
+          <div class="print-card rounded-2xl border border-slate-200 dark:border-gh-border bg-white/90 dark:bg-gh-card/90 p-5 sm:p-6 hover:border-sky-500/60 dark:hover:border-gh-cyan/60 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Bachelor's in Information Technology: Data Science</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-gh-emerald border border-emerald-500/20">Currently Enrolled</span>
+            </div>
+            <p class="text-sm font-medium text-sky-600 dark:text-gh-cyan mb-3">The British College, Kathmandu, Nepal</p>
+            <p class="text-sm text-slate-600 dark:text-gh-muted leading-relaxed">
+              Developing core competencies in data analysis, programming, database systems, and computing fundamentals. Applying structured analytical thinking to troubleshoot technical issues and evaluate system performance.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2: Kathmandu Model College -->
+        <div class="relative group">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-4 h-4 rounded-full bg-slate-300 dark:bg-gh-border group-hover:bg-sky-500 dark:group-hover:bg-gh-cyan ring-4 ring-slate-50 dark:ring-gh-bg transition-colors"></span>
+          <div class="print-card rounded-2xl border border-slate-200 dark:border-gh-border bg-white/90 dark:bg-gh-card/90 p-5 sm:p-6 hover:border-sky-500/60 dark:hover:border-gh-cyan/60 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Higher Education (+2)</h3>
+              <span class="text-xs font-mono text-slate-500 dark:text-gh-muted">Completed</span>
+            </div>
+            <p class="text-sm font-medium text-slate-600 dark:text-gh-muted">Kathmandu Model College, Bagbazar</p>
+          </div>
+        </div>
+
+        <!-- Item 3: Nightingale International Secondary School -->
+        <div class="relative group">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-4 h-4 rounded-full bg-slate-300 dark:bg-gh-border group-hover:bg-sky-500 dark:group-hover:bg-gh-cyan ring-4 ring-slate-50 dark:ring-gh-bg transition-colors"></span>
+          <div class="print-card rounded-2xl border border-slate-200 dark:border-gh-border bg-white/90 dark:bg-gh-card/90 p-5 sm:p-6 hover:border-sky-500/60 dark:hover:border-gh-cyan/60 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Lower Education (SEE)</h3>
+              <span class="text-xs font-mono text-slate-500 dark:text-gh-muted">Completed</span>
+            </div>
+            <p class="text-sm font-medium text-slate-600 dark:text-gh-muted">Nightingale International Secondary School, Kupondole, Lalitpur</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CORE STRENGTHS ==================== -->
+    <section id="strengths" class="scroll-mt-24 reveal space-y-6">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-gh-emerald mb-1">04 // Soft Skills &amp; Work Ethic</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Core Strengths</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Strength 1 -->
+        <div class="print-card rounded-2xl border border-slate-200 dark:border-gh-border bg-white/90 dark:bg-gh-card/90 p-6 hover:-translate-y-1 hover:border-sky-500/60 dark:hover:border-gh-cyan/60 transition-all duration-300 space-y-4">
+          <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-600 dark:text-gh-cyan">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Fast &amp; Flexible Learner</h3>
+          <p class="text-sm text-slate-600 dark:text-gh-muted leading-relaxed">
+            Quickly adapts to new technical tools, product lineups, workflows, and fast-paced environments with enthusiasm and curiosity.
+          </p>
+        </div>
+
+        <!-- Strength 2 -->
+        <div class="print-card rounded-2xl border border-slate-200 dark:border-gh-border bg-white/90 dark:bg-gh-card/90 p-6 hover:-translate-y-1 hover:border-emerald-500/60 dark:hover:border-gh-emerald/60 transition-all duration-300 space-y-4">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-gh-emerald">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Clear Technical Communication</h3>
+          <p class="text-sm text-slate-600 dark:text-gh-muted leading-relaxed">
+            Translates complex processor differences, hardware specifications, and trade-offs clearly for both technical and non-technical audiences.
+          </p>
+        </div>
+
+        <!-- Strength 3 -->
+        <div class="print-card rounded-2xl border border-slate-200 dark:border-gh-border bg-white/90 dark:bg-gh-card/90 p-6 hover:-translate-y-1 hover:border-purple-500/60 dark:hover:border-purple-400/60 transition-all duration-300 space-y-4">
+          <div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Dependable Team Contributor</h3>
+          <p class="text-sm text-slate-600 dark:text-gh-muted leading-relaxed">
+            Punctual, detail-oriented, and ready to support diagnostics, technical advisory, or collaborative operations wherever needed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 7. FOOTER & CONTACT BAR ==================== -->
+  <footer class="relative z-10 border-t border-slate-200 dark:border-gh-border bg-white/80 dark:bg-gh-card/60 backdrop-blur-md mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="text-sm font-semibold text-slate-900 dark:text-white">Bishal Chaudhary</p>
+        <p class="text-xs font-mono text-slate-500 dark:text-gh-muted">Built for GitHub Pages &bull; Babarmahal, Kathmandu, Nepal</p>
+      </div>
+
+      <!-- Social & Contact Links -->
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-mono">
+        <button onclick="copyEmail()" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-gh-border hover:border-sky-500 dark:hover:border-gh-cyan transition-colors">
+          Copy Email
+        </button>
+        <a href="tel:+9779822323793" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-gh-border hover:border-sky-500 dark:hover:border-gh-cyan transition-colors">
+          +977 9822323793
+        </a>
+        <a href="https://github.com/bishalchaudhary" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-gh-border hover:border-sky-500 dark:hover:border-gh-cyan transition-colors">
+          GitHub
+        </a>
+        <a href="https://www.facebook.com/bishal.chaudhary.25/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-gh-border hover:border-sky-500 dark:hover:border-gh-cyan transition-colors">
+          Facebook
+        </a>
+        <a id="back-to-top" href="#top" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-gh-bg text-white dark:text-gh-cyan border border-slate-700 dark:border-gh-border hover:opacity-90 transition-opacity no-print">
+          &uarr; Top
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 pointer-events-none transition-all duration-300 px-4 py-3 rounded-xl bg-slate-900 dark:bg-gh-card text-white border border-emerald-500/40 shadow-xl flex items-center gap-2.5 text-sm font-medium"
+  >
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">Email copied to clipboard!</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // 1. Dark / Light Mode Toggle with localStorage Persistence
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem('bishal-cv-theme');
+      if (savedTheme === 'light') {
+        htmlEl.classList.remove('dark');
+      } else {
+        htmlEl.classList.add('dark'); // Default to GitHub dark mode
+      }
+    }
+    initTheme();
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      localStorage.setItem('bishal-cv-theme', isDark ? 'dark' : 'light');
+    });
+
+    // 2. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 3. Typing Subtitle Effect
+    const roles = [
+      'IT & Data Science Undergraduate',
+      'PC Hardware & Systems Enthusiast',
+      'Technical Advisor & Problem Solver'
+    ];
+    const typingEl = document.getElementById('typing-role');
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+
+    function typeLoop() {
+      const currentRole = roles[roleIdx];
+      if (!isDeleting) {
+        typingEl.textContent = currentRole.slice(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === currentRole.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 2000);
+          return;
+        }
+      } else {
+        typingEl.textContent = currentRole.slice(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 35 : 65);
+    }
+    setTimeout(typeLoop, 1200);
+
+    // 4. Copy Email to Clipboard + Toast Notification (iframe-safe)
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-16', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0', 'pointer-events-none');
+      }, 2800);
+    }
+
+    function copyEmail() {
+      const email = 'bishallxhaudhary25@gmail.com';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied: ' + email);
+      } catch (err) {
+        showToast('Email: ' + email);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 5. Interactive Mini-Terminal Logic
+    const terminalOutput = document.getElementById('terminal-output');
+    const terminalForm = document.getElementById('terminal-form');
+    const terminalInput = document.getElementById('terminal-input');
+
+    const terminalResponses = {
+      whoami: `<div class="text-sky-300 font-semibold">Bishal Chaudhary</div>
+<div class="text-slate-300">IT &amp; Data Science Undergraduate @ The British College, Kathmandu</div>
+<div class="text-slate-400">Focus: Data Science fundamentals, Laptop Architectures, PC Hardware &amp; Technical Advisory.</div>
+<div class="text-emerald-400">Status: Open to Internships &amp; Tech Collaborations (Available from 12:00 PM onwards)</div>`,
+      skills: `<div class="text-sky-300 font-semibold">Technical &amp; Hardware Knowledge:</div>
+<ul class="list-disc list-inside text-slate-300 space-y-0.5">
+  <li><span class="text-emerald-400">Laptops &amp; PC Systems:</span> Configurations, thermals, battery/display specs, model comparisons</li>
+  <li><span class="text-emerald-400">Processors &amp; Components:</span> CPU architectures/generations, iGPU vs dGPU, RAM, NVMe/SATA</li>
+  <li><span class="text-emerald-400">Hardware Compatibility:</span> Component matching, upgrade pathways, bottleneck diagnostics</li>
+  <li><span class="text-emerald-400">Data Science &amp; IT:</span> Data organization, spreadsheets, programming fundamentals, OS config</li>
+</ul>`,
+      education: `<div class="text-sky-300 font-semibold">Education History:</div>
+<div class="text-slate-300">&bull; <span class="text-emerald-400">BSc IT: Data Science</span> — The British College, Kathmandu (Currently Enrolled)</div>
+<div class="text-slate-300">&bull; <span class="text-slate-200">Higher Education</span> — Kathmandu Model College, Bagbazar</div>
+<div class="text-slate-300">&bull; <span class="text-slate-200">Lower Education</span> — Nightingale International Secondary School, Kupondole, Lalitpur</div>`,
+      contact: `<div class="text-sky-300 font-semibold">Contact Details:</div>
+<div class="text-slate-300">&bull; Email: <span class="text-sky-400">bishallxhaudhary25@gmail.com</span></div>
+<div class="text-slate-300">&bull; Phone: <span class="text-slate-200">+977 9822323793</span></div>
+<div class="text-slate-300">&bull; Location: Babarmahal, Kathmandu, Nepal</div>
+<div class="text-slate-300">&bull; Facebook: facebook.com/bishal.chaudhary.25</div>`,
+      help: `<div class="text-slate-300">Available commands: <span class="text-sky-400">whoami</span>, <span class="text-sky-400">skills</span>, <span class="text-sky-400">education</span>, <span class="text-sky-400">contact</span>, <span class="text-sky-400">clear</span></div>`
+    };
+
+    function runTerminalCommand(rawCmd) {
+      const cmd = rawCmd.trim().toLowerCase();
+      if (!cmd) return;
+
+      if (cmd === 'clear') {
+        terminalOutput.innerHTML = `<div class="text-slate-400">Terminal cleared. Type <span class="text-sky-400">help</span> or click a command chip above.</div>`;
+        return;
+      }
+
+      const cmdBlock = document.createElement('div');
+      cmdBlock.className = 'space-y-1';
+      const responseHtml = terminalResponses[cmd] || `<div class="text-rose-400">Command not found: '${cmd}'. Try <span class="text-sky-400">help</span>, <span class="text-sky-400">whoami</span>, <span class="text-sky-400">skills</span>, <span class="text-sky-400">education</span>, or <span class="text-sky-400">contact</span>.</div>`;
+
+      cmdBlock.innerHTML = `
+        <div class="flex items-center gap-2">
+          <span class="text-emerald-400">bishal@github:~$</span>
+          <span class="text-white">${cmd}</span>
+        </div>
+        <div class="pl-3 border-l border-slate-700">${responseHtml}</div>
+      `;
+
+      terminalOutput.appendChild(cmdBlock);
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    terminalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runTerminalCommand(terminalInput.value);
+      terminalInput.value = '';
+    });
+
+    // 6. Interactive Skill Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        // Update active pill styling
+        filterButtons.forEach(b => {
+          b.classList.remove('active', 'bg-sky-600', 'dark:bg-gh-cyan', 'text-white', 'dark:text-slate-950');
+          b.classList.add('border', 'border-slate-200', 'dark:border-gh-border', 'bg-white', 'dark:bg-gh-card', 'text-slate-700', 'dark:text-gh-muted');
+        });
+        btn.classList.add('active', 'bg-sky-600', 'dark:bg-gh-cyan', 'text-white', 'dark:text-slate-950');
+        btn.classList.remove('border', 'border-slate-200', 'dark:border-gh-border', 'bg-white', 'dark:bg-gh-card', 'text-slate-700', 'dark:text-gh-muted');
+
+        // Filter cards
+        skillCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 7. Interactive Case Study Spec Inspector
+    const specData = {
+      cpu: {
+        badge: 'CPU ARCHITECTURE',
+        title: 'Intel Core Ultra 5 125H',
+        highlight: 'H-Series Performance vs. U-Series Efficiency',
+        rationale: 'Selected the latest Intel Core Ultra 5 125H over standard U-series chips because IT students run heavier coding IDEs, virtual environments, and modern AI coursework. The H-series delivers significantly higher sustained multi-core performance while still maintaining strong power efficiency for daily portability.',
+        metrics: ['Latest Intel Core Ultra Gen', 'AI-Ready NPU Acceleration', 'Faster Compilation & Multitasking']
+      },
+      gpu: {
+        badge: 'INTEGRATED GRAPHICS',
+        title: 'Intel Arc Graphics',
+        highlight: 'Superior to Standard Intel UHD Graphics',
+        rationale: 'The client wanted casual gaming capability without carrying a heavy, bulky gaming laptop. Intel Arc integrated graphics offer a major leap over traditional Intel UHD graphics, enabling smooth casual gaming and hardware-accelerated media tasks inside a thin-and-light chassis.',
+        metrics: ['Beats Intel UHD Graphics', 'Casual Gaming Ready', 'No Heavy dGPU Thermal Penalty']
+      },
+      display: {
+        badge: 'VISUAL ACCURACY',
+        title: '100% sRGB OLED Display',
+        highlight: 'True-to-Life Colors & Deep Contrast',
+        rationale: 'Equipped with a vibrant OLED panel covering 100% sRGB color gamut. This ensures complete color accuracy for photo-editing projects, UI work, and crisp content consumption, far surpassing typical budget IPS panels.',
+        metrics: ['100% sRGB Color Accuracy', 'OLED Deep Blacks', 'Ideal for Photo Editing & Media']
+      },
+      memory: {
+        badge: 'MEMORY & STORAGE',
+        title: '16GB RAM + 512GB PCIe NVMe SSD',
+        highlight: 'Balanced Speed & 5-Year Headroom',
+        rationale: '16GB of RAM prevents memory bottlenecks when running browser tabs, code editors, and databases simultaneously. Paired with a 512GB PCIe NVMe SSD, the system delivers fast boot times, rapid file read/write speeds, and reliable responsiveness for years of coursework.',
+        metrics: ['16GB Multitasking Headroom', 'Fast PCIe NVMe Read/Write', 'Zero Everyday Bottlenecks']
+      },
+      battery: {
+        badge: 'BATTERY & VALUE',
+        title: '65Wh Battery & ~100K NPR Target',
+        highlight: '5-Year Future-Proofing Strategy',
+        rationale: 'The 65Wh battery provides up to ~6 hours of normal academic usage on the go. Advising the client to stretch from ~80K NPR to ~100K NPR unlocked this OLED + Core Ultra H-series tier, ensuring the laptop remains fast and relevant for at least 5 years.',
+        metrics: ['65Wh (~6 hrs Normal Use)', 'Lightweight Portability', '5+ Years Future-Proofing']
+      }
+    };
+
+    const specTabs = document.querySelectorAll('.spec-tab');
+    const specDetailContent = document.getElementById('spec-detail-content');
+
+    function renderSpec(key) {
+      const data = specData[key];
+      specDetailContent.innerHTML = `
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-xs font-mono bg-sky-500/10 text-sky-600 dark:text-gh-cyan border border-sky-500/20">
+          ${data.badge}
+        </div>
+        <div>
+          <h4 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">${data.title}</h4>
+          <p class="text-sm font-medium text-emerald-600 dark:text-gh-emerald mt-1">${data.highlight}</p>
+        </div>
+        <p class="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-gh-muted">
+          ${data.rationale}
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          ${data.metrics.map(m => `<span class="px-3 py-1 rounded-lg text-xs font-mono bg-white dark:bg-gh-card border border-slate-200 dark:border-gh-border text-slate-700 dark:text-gh-text">${m}</span>`).join('')}
+        </div>
+      `;
+    }
+
+    specTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-spec');
+        specTabs.forEach(t => {
+          t.classList.remove('active', 'border-sky-500', 'dark:border-gh-cyan', 'bg-sky-500/10');
+          t.classList.add('border-slate-200', 'dark:border-gh-border', 'bg-slate-50/70', 'dark:bg-gh-bg/60');
+        });
+        tab.classList.add('active', 'border-sky-500', 'dark:border-gh-cyan', 'bg-sky-500/10');
+        tab.classList.remove('border-slate-200', 'dark:border-gh-border', 'bg-slate-50/70', 'dark:bg-gh-bg/60');
+        renderSpec(key);
+      });
+    });
+
+    // Initialize default spec view
+    renderSpec('cpu');
+
+    // 8. Scroll Reveal & Navbar Scroll-Spy using IntersectionObserver
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Active Section Scroll-Spy
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const spyObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+
+    sections.forEach(sec => spyObserver.observe(sec));
+  </script>
+</body>
+</html>
